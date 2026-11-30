@@ -42,3 +42,17 @@ next-env.d.ts
 
 .worktrees/
 
+# AI / agent context files (keep local, exclude from git & production)
+/.agents/
+/.kilo/
+/.claude/
+/.cursor/
+/.codex/
+/.gemini/
+/AGENTS.md
+/CLAUDE.md
+/caloria-design-system-agent-files/
+/docs/superpowers/
+/docs/tour/
+
+

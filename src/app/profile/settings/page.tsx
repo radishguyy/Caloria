@@ -94,6 +94,7 @@ function SettingSwitchRow({
 }
 
 export default function ProfileSettingsPage() {
+  const isDev = process.env.NODE_ENV !== "production";
   const router = useRouter();
   const { settings, updateSettings } = useNotificationStore();
   const { user, logout } = useAuthStore();
@@ -385,7 +386,9 @@ export default function ProfileSettingsPage() {
               <span>Panduan Aplikasi</span>
             </h2>
             <p className="text-sm sm:text-base text-neutral-10 leading-relaxed">
-              Lihat ulang cara memakai Caloria atau coba pengisian data diri.
+              {isDev
+                ? "Lihat ulang cara memakai Caloria atau coba pengisian data diri."
+                : "Lihat ulang cara memakai Caloria kapan saja."}
             </p>
           </div>
 
@@ -417,14 +420,16 @@ export default function ProfileSettingsPage() {
               <span>Ulangi Semua Panduan</span>
             </button>
 
-            <button
-              type="button"
-              onClick={handleStartOnboardingDemo}
-              className="min-h-12 px-5 py-3 rounded-navigation border border-border-default bg-surface hover:bg-accent-green-light text-[#244710] text-sm sm:text-base font-bold inline-flex items-center gap-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244710]"
-            >
-              <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Demo Data Diri</span>
-            </button>
+            {isDev && (
+              <button
+                type="button"
+                onClick={handleStartOnboardingDemo}
+                className="min-h-12 px-5 py-3 rounded-navigation border border-border-default bg-surface hover:bg-accent-green-light text-[#244710] text-sm sm:text-base font-bold inline-flex items-center gap-2 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#244710]"
+              >
+                <ClipboardList className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Demo Data Diri</span>
+              </button>
+            )}
           </div>
 
           {tourFeedback && (
